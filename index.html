@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balanço ASCOM — 2026 | Painel BI Institucional</title>
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+  <!-- Topo Institucional -->
+  <header class="header-topo">
+    <div class="header-container">
+      <div class="marca-bloco">
+        <div class="marca-pílula">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          ASCOM
+        </div>
+        <div class="marca-titulos">
+          <h1>BALANÇO ASCOM — 2026</h1>
+          <p>Painel de Acompanhamento e Apresentação da Produção Institucional</p>
+        </div>
+      </div>
+
+      <div class="header-acoes">
+        <span class="badge-periodo" id="badge-periodo-topo">Período: Janeiro a Novembro • 2026</span>
+        <button type="button" class="btn-acao btn-acao-destaque" id="btn-abrir-modal-upload">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Carregar Novo XLSX
+        </button>
+        <button type="button" class="btn-acao btn-acao-secundario" onclick="window.print()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegação por Pílulas (Tabs) -->
+  <nav class="nav-tabs-wrapper">
+    <div class="nav-tabs-container">
+      <button class="tab-pill ativo" data-tab="visao-geral">
+        <span>📊</span> Visão Geral
+      </button>
+      <button class="tab-pill" data-tab="producao">
+        <span>✍️</span> Produção ASCOM
+      </button>
+      <button class="tab-pill" data-tab="instagram">
+        <span>📱</span> Instagram
+      </button>
+      <button class="tab-pill" data-tab="site-newsletter">
+        <span>🌐</span> Site & Newsletter
+      </button>
+      <button class="tab-pill" data-tab="dados-detalhados">
+        <span>📋</span> Dados Detalhados
+      </button>
+      <button class="tab-pill" data-tab="metodologia">
+        <span>📖</span> Metodologia
+      </button>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="app-main">
+
+    <!-- Barra de Filtros Globais -->
+    <section class="filtros-card">
+      <div class="filtros-grupo">
+        <div class="filtro-item">
+          <span class="filtro-label">Filtrar por Mês:</span>
+          <select id="filtro-mes" class="filtro-select">
+            <option value="todos">Todos (Jan a Nov)</option>
+            <option value="0">Janeiro (JAN)</option>
+            <option value="1">Fevereiro (FEV)</option>
+            <option value="2">Março (MAR)</option>
+            <option value="3">Abril (ABR)</option>
+            <option value="4">Maio (MAI)</option>
+            <option value="5">Junho (JUN)</option>
+            <option value="6">Julho (JUL)</option>
+            <option value="7">Agosto (AGO)</option>
+            <option value="8">Setembro (SET)</option>
+            <option value="9">Outubro (OUT)</option>
+            <option value="10">Novembro (NOV)</option>
+          </select>
+        </div>
+
+        <div class="filtro-item">
+          <span class="filtro-label">Área:</span>
+          <select id="filtro-area" class="filtro-select">
+            <option value="todas">Todas as Áreas</option>
+            <option value="texto">Texto</option>
+            <option value="audiovisual">Audiovisual</option>
+            <option value="design">Design</option>
+            <option value="instagram">Instagram</option>
+            <option value="site">Site</option>
+            <option value="newsletter">Newsletter</option>
+            <option value="farcom">FARCOM</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-limpar-filtros" class="btn-limpar-filtros">Limpar Filtros</button>
+      </div>
+
+      <div style="font-size: 12px; color: var(--cor-texto-mutado);" id="label-origem-dados">
+        Fonte: Arquivos XLSX (pasta de controle de dados)
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 1: VISÃO GERAL (PAINEL PRINCIPAL)
+         =================================================================== -->
+    <section id="view-visao-geral" class="view-painel ativo">
+      <div class="secao-cabecalho">
+        <div class="secao-titulo-bloco">
+          <span class="pílula-categoria pílula-vermelha">Painel Principal</span>
+          <h2 class="secao-titulo" id="titulo-visao-geral">Visão Geral — Janeiro a Novembro 2026</h2>
+        </div>
+        <span class="secao-subtitulo">Consolidado executivo sem duplicidades com acessos</span>
+      </div>
+
+      <!-- KPIs da Visão Geral (Grade 4x2) -->
+      <div class="grid-kpis grid-kpis-home">
+        <!-- Card 1: Total Peças Produzidas (sem acessos) -->
+        <div class="card-kpi borda-vermelha">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Total Produzido</span>
+            <div class="kpi-icone">📦</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-geral-total-prod">3.578</div>
+            <div class="kpi-subrotulo">Peças / Conteúdos (sem acessos)</div>
+          </div>
+          <div class="kpi-rodape">
+            <span class="kpi-alerta-tag">Produção Real ASCOM</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Produção Texto -->
+        <div class="card-kpi borda-terracota">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Texto</span>
+            <div class="kpi-icone">✍️</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-geral-texto">2.130</div>
+            <div class="kpi-subrotulo">Matérias, notas, legendas e roteiros</div>
+          </div>
+          <div class="kpi-rodape">
+            <span id="kpi-geral-texto-pct" style="font-size: 11px; color: var(--cor-grafite);">59,5% do volume</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Produção Design -->
+        <div class="card-kpi borda-verde">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Design</span>
+            <div class="kpi-icone">🎨</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-geral-design">1.294</div>
+            <div class="kpi-subrotulo">Digitais, físicos, impressos e crachás</div>
+          </div>
+          <div class="kpi-rodape">
+            <span id="kpi-geral-design-pct" style="font-size: 11px; color: var(--cor-grafite);">36,2% do volume</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Produção Audiovisual -->
+        <div class="card-kpi borda-amarelo">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Audiovisual</span>
+            <div class="kpi-icone">🎬</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-geral-audio">154</div>
+            <div class="kpi-subrotulo">Reels, stories, boletins e vídeos</div>
+          </div>
+          <div class="kpi-rodape">
+            <span id="kpi-geral-audio-pct" style="font-size: 11px; color: var(--cor-grafite);">4,3% do volume</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Instagram -->
+        <div class="card-kpi borda-vermelha">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Instagram</span>
+            <div class="kpi-icone">📱</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-geral-instagram">337</div>
+            <div class="kpi-subrotulo">Carrosséis, cards, reels e stories</div>
+          </div>
+          <div class="kpi-rodape">
+            <span id="kpi-geral-instagram-media" style="font-size: 11px; color: var(--cor-grafite);">Média: 31 / mês</span>
+          </div>
+        </div>
+
+        <!-- Card 6: Matérias Site -->
+        <div class="card-kpi borda-verde-inst">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Matérias Site</span>
+            <div class="kpi-icone">📰</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-geral-site-mat">309</div>
+            <div class="kpi-subrotulo">Notícias e reportagens no portal</div>
+          </div>
+          <div class="kpi-rodape">
+            <span id="kpi-geral-site-mat-media" style="font-size: 11px; color: var(--cor-grafite);">Média: 28 / mês</span>
+          </div>
+        </div>
+
+        <!-- Card 7: Newsletter (Separado: Edições e Notas) -->
+        <div class="card-kpi borda-terracota">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Newsletter</span>
+            <div class="kpi-icone">📬</div>
+          </div>
+          <div class="kpi-corpo">
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span class="kpi-valor" id="kpi-geral-news-ed">74</span>
+              <span style="font-size: 13px; font-weight: 700; color: var(--cor-grafite);">edições</span>
+            </div>
+            <div class="kpi-subrotulo">
+              <strong id="kpi-geral-news-notas" style="color: var(--cor-grafite-escuro);">967</strong> notas informativas
+            </div>
+          </div>
+          <div class="kpi-rodape">
+            <span style="font-size: 11px; color: var(--cor-grafite);">Disparos institucionais</span>
+          </div>
+        </div>
+
+        <!-- Card 8: Acessos ao Site (ISOLADO EM AZUL - MÉTRICA DE ALCANCE) -->
+        <div class="card-kpi card-kpi-acessos">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Acessos ao Site</span>
+            <div class="kpi-icone" style="background: rgba(255, 255, 255, 0.15);">🌐</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-geral-acessos">36.143</div>
+            <div class="kpi-subrotulo" id="kpi-geral-acessos-sub">Média mensal: 3.286 acessos</div>
+          </div>
+          <div class="kpi-rodape" style="border-top-color: rgba(255,255,255,0.2);">
+            <span class="kpi-alerta-tag">Métrica de Audiência</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficos da Visão Geral -->
+      <div class="grid-graficos-2">
+        <!-- Gráfico 1: Evolução por Grande Área -->
+        <div class="card-grafico">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Evolução Mensal da Produção por Grande Área</h3>
+              <p>Volume de peças produzidas por mês (Texto, Design e Audiovisual)</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-evolucao-areas">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper">
+            <canvas id="chart-evolucao-areas"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico 2: Distribuição Percentual -->
+        <div class="card-grafico">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Distribuição Consolidada da Produção</h3>
+              <p id="subtitulo-distribuicao-areas">Proporção de entrega de cada núcleo no período Jan–Nov</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-distribuicao-areas">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper">
+            <canvas id="chart-distribuicao-areas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-graficos-2">
+        <!-- Gráfico 3: Produção Mensal Consolidada -->
+        <div class="card-grafico">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Volume de Produção Mensal (Total sem acessos)</h3>
+              <p>Curva de ritmo produtivo ao longo do ano de 2026</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-producao-mensal-total">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper">
+            <canvas id="chart-producao-mensal-total"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico 4: Matérias Publicadas vs Acessos ao Site -->
+        <div class="card-grafico">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Matérias Publicadas vs. Acessos ao Site</h3>
+              <p>Relação entre produção jornalística e audiência obtida no portal</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-materias-vs-acessos">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper">
+            <canvas id="chart-materias-vs-acessos"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: PRODUÇÃO ASCOM (TEXTO, AUDIOVISUAL, DESIGN)
+         =================================================================== -->
+    <section id="view-producao" class="view-painel">
+      <div class="secao-cabecalho">
+        <div class="secao-titulo-bloco">
+          <span class="pílula-categoria pílula-vermelha">Produção ASCOM</span>
+          <h2 class="secao-titulo">Detalhamento dos Núcleos de Produção</h2>
+        </div>
+        <span class="secao-subtitulo">Indicadores compactos e comparativos</span>
+      </div>
+
+      <!-- Núcleo de TEXTO -->
+      <div class="bloco-nucleo">
+        <div class="bloco-nucleo-header">
+          <div class="bloco-nucleo-titulo">
+            <span class="pílula-categoria" style="background: var(--cor-vermelho);">TEXTO</span>
+            <h3>Núcleo de Conteúdo e Redação</h3>
+          </div>
+          <span id="prod-total-texto" style="font-size: 13px; font-weight: 700; color: var(--cor-vermelho);">Total: 2.130 produções</span>
+        </div>
+
+        <div class="mini-cards-grid">
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Matérias</div>
+            <div class="mini-card-valor" id="prod-txt-materias">309</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Notas Newsletter</div>
+            <div class="mini-card-valor" id="prod-txt-notas">967</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Edições Newsletter</div>
+            <div class="mini-card-valor" id="prod-txt-edicoes">74</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Legendas</div>
+            <div class="mini-card-valor" id="prod-txt-legendas">373</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Roteiros</div>
+            <div class="mini-card-valor" id="prod-txt-roteiros">407</div>
+          </div>
+        </div>
+
+        <div class="card-grafico" style="box-shadow: none; border-color: var(--cor-cinza-claro);">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Evolução Mensal dos Formatos de Texto</h3>
+              <p>Distribuição de matérias, notas, legendas e roteiros</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-prod-texto">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper" style="min-height: 260px;">
+            <canvas id="chart-prod-texto"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Núcleo AUDIOVISUAL -->
+      <div class="bloco-nucleo">
+        <div class="bloco-nucleo-header">
+          <div class="bloco-nucleo-titulo">
+            <span class="pílula-categoria" style="background: var(--cor-terracota);">AUDIOVISUAL</span>
+            <h3>Produção de Vídeo e Áudio</h3>
+          </div>
+          <span id="prod-total-audiovisual" style="font-size: 13px; font-weight: 700; color: var(--cor-terracota);">Total: 154 produções</span>
+        </div>
+
+        <div class="mini-cards-grid">
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Reels</div>
+            <div class="mini-card-valor" id="prod-aud-reels">82</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Stories</div>
+            <div class="mini-card-valor" id="prod-aud-stories">47</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Boletins FARCOM</div>
+            <div class="mini-card-valor" id="prod-aud-boletins">23</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Vídeos Institucionais</div>
+            <div class="mini-card-valor" id="prod-aud-videos">2</div>
+          </div>
+        </div>
+
+        <div class="card-grafico" style="box-shadow: none; border-color: var(--cor-cinza-claro);">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Evolução Mensal Audiovisual</h3>
+              <p>Reels, Stories e Boletins de áudio mês a mês</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-prod-audiovisual">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper" style="min-height: 250px;">
+            <canvas id="chart-prod-audiovisual"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Núcleo DESIGN -->
+      <div class="bloco-nucleo">
+        <div class="bloco-nucleo-header">
+          <div class="bloco-nucleo-titulo">
+            <span class="pílula-categoria" style="background: var(--cor-verde-institucional);">DESIGN</span>
+            <h3>Criação Visual e Identidade</h3>
+          </div>
+          <span id="prod-total-design" style="font-size: 13px; font-weight: 700; color: var(--cor-verde-institucional);">Total: 1.294 produções</span>
+        </div>
+
+        <div class="mini-cards-grid">
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Cards</div>
+            <div class="mini-card-valor" id="prod-des-cards">52</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Carrosséis</div>
+            <div class="mini-card-valor" id="prod-des-carrosseis">156</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Cartilhas</div>
+            <div class="mini-card-valor" id="prod-des-cartilhas">11</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Crachás</div>
+            <div class="mini-card-valor" id="prod-des-crachas">84</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Assinaturas</div>
+            <div class="mini-card-valor" id="prod-des-assinaturas">117</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Digitais</div>
+            <div class="mini-card-valor" id="prod-des-digitais">570</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Físicos</div>
+            <div class="mini-card-valor" id="prod-des-fisicos">114</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Impressos</div>
+            <div class="mini-card-valor" id="prod-des-impressos">134</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-rotulo">Alterações</div>
+            <div class="mini-card-valor" id="prod-des-alteracoes">56</div>
+          </div>
+        </div>
+
+        <div class="card-grafico" style="box-shadow: none; border-color: var(--cor-cinza-claro);">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Volume Total de Peças por Formato de Design</h3>
+              <p id="subtitulo-prod-design">Comparativo acumulado no período de Janeiro a Novembro</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-prod-design">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper" style="min-height: 290px;">
+            <canvas id="chart-prod-design"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: INSTAGRAM
+         =================================================================== -->
+    <section id="view-instagram" class="view-painel">
+      <div class="secao-cabecalho">
+        <div class="secao-titulo-bloco">
+          <span class="pílula-categoria pílula-vermelha">Redes Sociais</span>
+          <h2 class="secao-titulo" id="titulo-instagram">Instagram Institucional — Jan a Nov 2026</h2>
+        </div>
+        <span class="secao-subtitulo">Acompanhamento de postagens e formatos</span>
+      </div>
+
+      <!-- KPIs Instagram -->
+      <div class="grid-kpis">
+        <div class="card-kpi borda-vermelha">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Total Instagram</span>
+            <div class="kpi-icone">📱</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-ig-total">337</div>
+            <div class="kpi-subrotulo">Publicações no período</div>
+          </div>
+        </div>
+
+        <div class="card-kpi borda-verde">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Carrosséis</span>
+            <div class="kpi-icone">📑</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-ig-carrosseis">156</div>
+            <div class="kpi-subrotulo" id="kpi-ig-carrosseis-pct">46,3% do total</div>
+          </div>
+        </div>
+
+        <div class="card-kpi borda-azul">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Cards</span>
+            <div class="kpi-icone">🖼️</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-ig-cards">52</div>
+            <div class="kpi-subrotulo" id="kpi-ig-cards-pct">15,4% do total</div>
+          </div>
+        </div>
+
+        <div class="card-kpi borda-terracota">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Reels</span>
+            <div class="kpi-icone">📹</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-ig-reels">82</div>
+            <div class="kpi-subrotulo" id="kpi-ig-reels-pct">24,3% do total</div>
+          </div>
+        </div>
+
+        <div class="card-kpi borda-amarelo">
+          <div class="kpi-topo">
+            <span class="kpi-rotulo">Stories</span>
+            <div class="kpi-icone">⚡</div>
+          </div>
+          <div class="kpi-corpo">
+            <div class="kpi-valor" id="kpi-ig-stories">47</div>
+            <div class="kpi-subrotulo" id="kpi-ig-stories-pct">13,9% do total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficos do Instagram -->
+      <div class="grid-graficos-2">
+        <div class="card-grafico">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3 id="titulo-ig-evolucao">Evolução Mensal por Formato (Jan a Nov)</h3>
+              <p>Comparativo do crescimento de Carrosséis, Reels, Cards e Stories</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-ig-evolucao">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper">
+            <canvas id="chart-ig-evolucao"></canvas>
+          </div>
+        </div>
+
+        <div class="card-grafico">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Participação por Formato de Postagem</h3>
+              <p>Divisão percentual dos formatos no feed e stories</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-ig-formatos">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper">
+            <canvas id="chart-ig-formatos"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela Compacta do Instagram -->
+      <div class="tabela-container">
+        <div class="tabela-controles">
+          <h3 style="font-size: 15px; font-weight: 800;">Desempenho Mensal Consolidado do Instagram</h3>
+        </div>
+        <div class="tabela-wrapper">
+          <table class="tabela-custom">
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>Carrosséis</th>
+                <th>Cards</th>
+                <th>Reels</th>
+                <th>Stories</th>
+                <th>Total do Mês</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-instagram-tabela">
+              <!-- Preenchido via app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: SITE & NEWSLETTER
+         =================================================================== -->
+    <section id="view-site-newsletter" class="view-painel">
+      <div class="secao-cabecalho">
+        <div class="secao-titulo-bloco">
+          <span class="pílula-categoria pílula-azul">Canais Institucionais</span>
+          <h2 class="secao-titulo">Site, Newsletter e FARCOM</h2>
+        </div>
+        <span class="secao-subtitulo">Separação rigorosa entre produção e acessos</span>
+      </div>
+
+      <!-- Seção SITE -->
+      <div class="bloco-nucleo">
+        <div class="bloco-nucleo-header">
+          <div class="bloco-nucleo-titulo">
+            <span class="pílula-categoria pílula-azul">PORTAL / SITE</span>
+            <h3>Desempenho do Site Institucional</h3>
+          </div>
+          <span style="font-size: 12px; color: var(--cor-azul); font-weight: 700;">Produção vs. Audiência</span>
+        </div>
+
+        <div class="grid-kpis" style="margin-bottom: 20px;">
+          <!-- Card Matérias -->
+          <div class="card-kpi borda-verde-inst">
+            <div class="kpi-topo">
+              <span class="kpi-rotulo">Matérias Publicadas</span>
+              <div class="kpi-icone">📰</div>
+            </div>
+            <div class="kpi-corpo">
+              <div class="kpi-valor" id="kpi-sn-site-materias">309</div>
+              <div class="kpi-subrotulo">Peças jornalísticas produzidas</div>
+            </div>
+            <div class="kpi-rodape">
+              <span class="kpi-alerta-tag">Métrica de Produção</span>
+            </div>
+          </div>
+
+          <!-- Card Acessos -->
+          <div class="card-kpi card-kpi-acessos">
+            <div class="kpi-topo">
+              <span class="kpi-rotulo">Total de Acessos</span>
+              <div class="kpi-icone" style="background: rgba(255, 255, 255, 0.15);">👁️</div>
+            </div>
+            <div class="kpi-corpo">
+              <div class="kpi-valor" id="kpi-sn-site-acessos">36.143</div>
+              <div class="kpi-subrotulo">Visualizações no portal institucional</div>
+            </div>
+            <div class="kpi-rodape" style="border-top-color: rgba(255,255,255,0.2);">
+              <span class="kpi-alerta-tag">Métrica de Acesso / Audiência</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-graficos-2">
+          <div class="card-grafico" style="box-shadow: none; border-color: var(--cor-cinza-claro);">
+            <div class="card-grafico-cabecalho">
+              <div class="card-grafico-titulos">
+                <h3>Curva de Acessos ao Site (Visitas)</h3>
+                <p>Evolução mensal do tráfego do portal</p>
+              </div>
+              <div class="card-grafico-acoes">
+                <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-site-acessos">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                </button>
+              </div>
+            </div>
+            <div class="grafico-canvas-wrapper" style="min-height: 250px;">
+              <canvas id="chart-site-acessos"></canvas>
+            </div>
+          </div>
+
+          <div class="card-grafico" style="box-shadow: none; border-color: var(--cor-cinza-claro);">
+            <div class="card-grafico-cabecalho">
+              <div class="card-grafico-titulos">
+                <h3>Matérias Publicadas por Mês</h3>
+                <p>Volume mensal de publicações no portal</p>
+              </div>
+              <div class="card-grafico-acoes">
+                <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-site-materias">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                </button>
+              </div>
+            </div>
+            <div class="grafico-canvas-wrapper" style="min-height: 250px;">
+              <canvas id="chart-site-materias"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção NEWSLETTER & FARCOM -->
+      <div class="bloco-nucleo">
+        <div class="bloco-nucleo-header">
+          <div class="bloco-nucleo-titulo">
+            <span class="pílula-categoria pílula-terracota">NEWSLETTER & FARCOM</span>
+            <h3>Boletins e Informativos Disparados</h3>
+          </div>
+          <span style="font-size: 12px; color: var(--cor-terracota); font-weight: 700;">Indicadores não somados</span>
+        </div>
+
+        <div class="grid-kpis" style="margin-bottom: 20px;">
+          <div class="card-kpi borda-terracota">
+            <div class="kpi-topo">
+              <span class="kpi-rotulo">Edições Disparadas</span>
+              <div class="kpi-icone">📬</div>
+            </div>
+            <div class="kpi-corpo">
+              <div class="kpi-valor" id="kpi-sn-news-edicoes">74</div>
+              <div class="kpi-subrotulo">Informativos enviados</div>
+            </div>
+          </div>
+
+          <div class="card-kpi borda-vermelha">
+            <div class="kpi-topo">
+              <span class="kpi-rotulo">Notas Produzidas</span>
+              <div class="kpi-icone">📝</div>
+            </div>
+            <div class="kpi-corpo">
+              <div class="kpi-valor" id="kpi-sn-news-notas">967</div>
+              <div class="kpi-subrotulo" id="kpi-sn-news-media">Média: 13,1 notas por edição</div>
+            </div>
+          </div>
+
+          <div class="card-kpi borda-verde">
+            <div class="kpi-topo">
+              <span class="kpi-rotulo">FARCOM Boletins</span>
+              <div class="kpi-icone">🎙️</div>
+            </div>
+            <div class="kpi-corpo">
+              <div class="kpi-valor" id="kpi-sn-farcom-boletins">27</div>
+              <div class="kpi-subrotulo">Boletins de áudio gravados</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grafico" style="box-shadow: none; border-color: var(--cor-cinza-claro);">
+          <div class="card-grafico-cabecalho">
+            <div class="card-grafico-titulos">
+              <h3>Evolução de Notas vs. Edições de Newsletter</h3>
+              <p>Acompanhamento mensal da densidade de conteúdo disparado</p>
+            </div>
+            <div class="card-grafico-acoes">
+              <button type="button" class="btn-expandir-grafico" title="Expandir visualização do gráfico" aria-label="Expandir visualização do gráfico" data-chart-id="chart-newsletter-evolucao">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="grafico-canvas-wrapper" style="min-height: 250px;">
+            <canvas id="chart-newsletter-evolucao"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: DADOS DETALHADOS (CONFERÊNCIA)
+         =================================================================== -->
+    <section id="view-dados-detalhados" class="view-painel">
+      <div class="secao-cabecalho">
+        <div class="secao-titulo-bloco">
+          <span class="pílula-categoria" style="background: var(--cor-grafite-escuro);">Dados Detalhados</span>
+          <h2 class="secao-titulo">Conferência Individual de Demandas</h2>
+        </div>
+        <span class="secao-subtitulo">Detalhamento completo das produções mês a mês</span>
+      </div>
+
+      <div class="tabela-container">
+        <div class="tabela-controles">
+          <input type="text" id="input-busca-detalhes" class="tabela-busca-input" placeholder="Buscar por termo (ex: Concurso, Cartilha...)">
+          <button type="button" id="btn-exportar-csv" class="btn-acao btn-acao-secundario">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Exportar CSV
+          </button>
+        </div>
+
+        <div class="tabela-wrapper">
+          <table class="tabela-custom">
+            <thead>
+              <tr>
+                <th style="width: 110px;">Mês</th>
+                <th style="width: 140px;">Área</th>
+                <th style="width: 180px;">Categoria</th>
+                <th>Demanda / Descrição da Produção</th>
+                <th style="width: 90px; text-align: right;">Qtd.</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-dados-detalhados">
+              <!-- Preenchido via app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tabela-paginacao">
+          <span id="tabela-info-paginacao">Mostrando 0 de 0 registros</span>
+          <div class="paginacao-botoes">
+            <button type="button" id="btn-pag-anterior" class="btn-pag">Anterior</button>
+            <button type="button" id="btn-pag-proximo" class="btn-pag">Próximo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 6: METODOLOGIA
+         =================================================================== -->
+    <section id="view-metodologia" class="view-painel">
+      <div class="secao-cabecalho">
+        <div class="secao-titulo-bloco">
+          <span class="pílula-categoria pílula-azul">Documentação</span>
+          <h2 class="secao-titulo">Metodologia do Balanço ASCOM — 2026</h2>
+        </div>
+        <span class="secao-subtitulo">Transparência, critérios de apuração, governança de dados e procedimentos operacionais</span>
+      </div>
+
+      <!-- Card 1: Origem dos Dados -->
+      <div class="card-metodologia">
+        <div class="card-metodologia-titulo">
+          <span class="pílula-categoria pílula-vermelha">1</span>
+          <h3>Origem dos Dados</h3>
+        </div>
+        <div class="card-metodologia-conteudo">
+          <p>As informações apresentadas no painel têm como fonte primária exclusiva as planilhas oficiais de controle interno mantidas pela Assessoria de Comunicação (ASCOM), estruturadas em formato padrão <code>.xlsx</code>.</p>
+          <p>No ambiente do projeto, o arquivo principal utilizado é o <strong>controle_dados.xlsx</strong> (armazenado na pasta raiz de dados <code>dados_para_painel</code>). Dentro deste arquivo, o sistema lê, valida e organiza automaticamente as seguintes abas:</p>
+          <ul>
+            <li><strong>Balanço Geral:</strong> Matriz consolidada mês a mês (Janeiro a Novembro) que reúne os totais por canal e grandes frentes: Instagram, Design, Site (Matérias publicadas e Acessos), Newsletter (Edições disparadas e Notas produzidas), FARCOM (Boletins), além dos subtotais consolidados por área (Texto, Audiovisual e Design).</li>
+            <li><strong>Produção Geral:</strong> Matriz discriminada por tipologia de entrega para cada área:
+              <ul>
+                <li><em>Texto:</em> Matérias, Notas newsletter, Edições, Legendas e Roteiros.</li>
+                <li><em>Audiovisual:</em> Reels, Stories, Boletins e Vídeos institucionais.</li>
+                <li><em>Design:</em> Cards, Carrosséis, Cartilhas, Crachás, Assinaturas, Digitais, Físicos, Impressos e Alterações.</li>
+              </ul>
+            </li>
+            <li><strong>Totais:</strong> Tabela de referência do balanço acumulado no período de Jan–Nov.</li>
+            <li><strong>Abas Mensais Individuais (Jan, Fev, Mar, Abr, Mai, Jun, Jul, Ago, Set, Out, Nov):</strong> Relatórios descritivos com a listagem nominal de cada demanda atendida, projetos, campanhas institucionais e respectivas quantidades.</li>
+          </ul>
+          <div class="bloco-destaque-metodologia">
+            <strong>Critério Institucional:</strong> Não são inseridas nem processadas informações de outros setores ou núcleos não constantes nos arquivos de dados da ASCOM, assegurando conformidade estrita ao balanço oficial.
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Organização das Informações -->
+      <div class="card-metodologia">
+        <div class="card-metodologia-titulo">
+          <span class="pílula-categoria pílula-verde">2</span>
+          <h3>Organização das Informações</h3>
+        </div>
+        <div class="card-metodologia-conteudo">
+          <p>Os dados são organizados dimensionalmente para permitir análise temporal e segmentada por <strong>Mês</strong> (Jan–Nov), <strong>Área</strong> (Texto, Audiovisual, Design), <strong>Canal</strong> (Instagram, Site, Newsletter, FARCOM e Comunicação Interna) e <strong>Formato</strong>.</p>
+          
+          <div class="bloco-destaque-alerta">
+            <strong>Regra Mandatória de Governança — Separação entre Produção e Audiência:</strong>
+            <p style="margin-top: 6px; margin-bottom: 0;">Métricas de produção de conteúdo (peças criadas e publicadas) e métricas de consumo/audiência (acessos no portal) são estritamente separadas. Acessos representam tráfego do público e <em>nunca</em> são somados ou apresentados como se fossem materiais produzidos pela equipe.</p>
+          </div>
+
+          <table class="tabela-metodologia">
+            <thead>
+              <tr>
+                <th style="width: 22%;">Canal / Frente</th>
+                <th style="width: 32%;">Métricas de Produção Real (Peças Criadas)</th>
+                <th style="width: 24%;">Métricas de Acesso / Audiência</th>
+                <th>Critério de Tratamento no Painel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Portal Institucional (Site)</strong></td>
+                <td>Matérias Publicadas (309 matérias)</td>
+                <td>Acessos ao Site (36.143 visitas)</td>
+                <td>Apresentados em cards e eixos independentes. O card de acessos possui destaque visual exclusivo em Azul (#1D3557) com tag "Métrica de Audiência".</td>
+              </tr>
+              <tr>
+                <td><strong>Newsletter</strong></td>
+                <td>Edições Disparadas (74 edições) e Notas Produzidas (967 notas)</td>
+                <td>—</td>
+                <td>Mantidos como indicadores autônomos. Jamais somados em um único total distorcido.</td>
+              </tr>
+              <tr>
+                <td><strong>Instagram</strong></td>
+                <td>Carrosséis (156), Cards (52), Reels (82), Stories (47)</td>
+                <td>—</td>
+                <td>Total consolidado de 337 publicações, com análise comparativa da evolução mensal por formato.</td>
+              </tr>
+              <tr>
+                <td><strong>Design Institucional</strong></td>
+                <td>Digitais (570), Carrosséis (156), Impressos (134), Assinaturas (117), Físicos (114), Crachás (84), Alterações (56), Cards (52), Cartilhas (11)</td>
+                <td>—</td>
+                <td>Total de 1.294 peças técnicas e visuais em Produção Geral (ou 1.081 peças na frente Design isolada, sem Cards e Carrosséis do Instagram).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Card 3: Leitura e Processamento dos Dados -->
+      <div class="card-metodologia">
+        <div class="card-metodologia-titulo">
+          <span class="pílula-categoria pílula-terracota">3</span>
+          <h3>Leitura e Processamento dos Dados</h3>
+        </div>
+        <div class="card-metodologia-conteudo">
+          <p>O sistema adota uma arquitetura em camadas projetada para garantir alta performance, portabilidade e autonomia à equipe:</p>
+          <ul>
+            <li><strong>Base Estruturada Pré-Carregada (assets/js/dados_painel.js e dados_painel.json):</strong> Script estático gerado a partir do Excel que permite inicialização instantânea em qualquer navegador via duplo clique (protocolo <code>file:///</code>) ou via web, com zero latência e sem bloqueios de CORS.</li>
+            <li><strong>Processamento Dinâmico no Cliente (SheetJS):</strong> A biblioteca local <code>xlsx.full.min.js</code> permite ao usuário arrastar ou selecionar uma nova planilha <code>.xlsx</code> a qualquer momento. O navegador detecta automaticamente as colunas de meses na aba <em>Balanço Geral</em>, faz o parsing completo das abas em memória, recalcula os indicadores e atualiza todos os gráficos instantaneamente, sem envio para servidores de terceiros.</li>
+            <li><strong>Script Automatizado PowerShell (atualizar_dados.ps1 / atualizar_dados.bat):</strong> Lê diretamente a planilha <code>controle_dados.xlsx</code> via OpenXML, detecta automaticamente os meses presentes (Janeiro a Novembro), extrai as demandas das abas mensais em UTF-8 sem BOM e atualiza os arquivos JavaScript e JSON do painel.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Card 4: Cálculo dos Indicadores -->
+      <div class="card-metodologia">
+        <div class="card-metodologia-titulo">
+          <span class="pílula-categoria pílula-azul">4</span>
+          <h3>Cálculo dos Indicadores</h3>
+        </div>
+        <div class="card-metodologia-conteudo">
+          <p>Todos os indicadores do painel são calculados com base em critérios aritméticos estritos, idênticos aos aplicados na planilha de origem:</p>
+          <ul>
+            <li><strong>Total de Peças Produzidas (sem acessos):</strong> Soma das produções das três grandes áreas no período Jan–Nov:
+              <br><code>Total = Texto (2.130) + Design (1.294) + Audiovisual (154) = 3.578 peças</code>.</li>
+            <li><strong>Produção de Texto:</strong> <code>Matérias (309) + Notas newsletter (967) + Edições (74) + Legendas (373) + Roteiros (407) = 2.130 itens</code> (representa 59,5% do volume geral).</li>
+            <li><strong>Produção de Design:</strong> <code>Digitais (570) + Carrosséis (156) + Impressos (134) + Assinaturas (117) + Físicos (114) + Crachás (84) + Alterações (56) + Cards (52) + Cartilhas (11) = 1.294 peças</code> (representa 36,2% do volume geral).</li>
+            <li><strong>Produção Audiovisual:</strong> <code>Reels (82) + Stories (47) + Boletins FARCOM (23) + Vídeos Institucionais (2) = 154 produções</code> (representa 4,3% do volume geral).</li>
+            <li><strong>FARCOM Boletins:</strong> Soma mensal da frente FARCOM = <code>27 boletins</code> (em setembro, os 4 boletins registrados na frente FARCOM não correspondem a produções audiovisuais daquele mês por critério operacional documentado).</li>
+            <li><strong>Instagram Total:</strong> <code>Carrosséis (156) + Cards (52) + Reels (82) + Stories (47) = 337 publicações</code>.</li>
+            <li><strong>Acessos ao Site (Audiência):</strong> Soma direta das visualizações mensais de janeiro a novembro = <code>36.143 acessos</code> (Média mensal = <code>36.143 / 11 = 3.286 acessos/mês</code>).</li>
+            <li><strong>Densidade da Newsletter:</strong> <code>967 notas / 74 edições = 13,1 notas produzidas por edição disparada</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Card 5: Funcionamento dos Gráficos e Filtros -->
+      <div class="card-metodologia">
+        <div class="card-metodologia-titulo">
+          <span class="pílula-categoria pílula-vermelha">5</span>
+          <h3>Funcionamento dos Gráficos e Filtros</h3>
+        </div>
+        <div class="card-metodologia-conteudo">
+          <p>A renderização visual é realizada com a biblioteca <strong>Chart.js</strong>, parametrizada com tipografia legível e com a paleta oficial da ASCOM:</p>
+          <ul>
+            <li><strong>Filtro de Mês:</strong> Ao selecionar um mês específico (ex: Setembro, Outubro ou Novembro), todos os cards de indicadores e os dados detalhados são recalculados dinamicamente para refletir exclusivamente a produção daquele período. Ao selecionar "Todos (Jan a Nov)", o sistema exibe o acumulado dos 11 meses.</li>
+            <li><strong>Filtro de Área:</strong> Filtra as demandas individuais e direciona o foco analítico da tabela de dados detalhados.</li>
+            <li><strong>Expansão Individual de Gráficos:</strong> Cada gráfico dispõe de um botão discreto de ampliação no canto superior direito do seu card. Ao ser acionado, o gráfico é renderizado em tela ampla em um modal de alta resolução, facilitando apresentações executivas e análises de tendências sem alterar filtros ou cálculos pré-existentes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Card 6: Atualização do Painel e Publicação -->
+      <div class="card-metodologia">
+        <div class="card-metodologia-titulo">
+          <span class="pílula-categoria pílula-verde">6</span>
+          <h3>Atualização do Painel e Publicação</h3>
+        </div>
+        <div class="card-metodologia-conteudo">
+          <p>Para manter o painel atualizado conforme novos meses forem apurados ou correções forem inseridas na planilha, existem dois procedimentos homologados:</p>
+          
+          <div class="bloco-destaque-info">
+            <strong>Procedimento Local (Computador de Trabalho):</strong>
+            <p style="margin-top: 6px; margin-bottom: 0;">1. Edite ou alimente a planilha <code>controle_dados.xlsx</code> na pasta <code>dados_para_painel</code>.<br>2. Dê um duplo clique no arquivo executável <code>atualizar_dados.bat</code>.<br>3. Abra o painel pelo <code>iniciar_painel.bat</code>. Todos os novos números e gráficos já estarão atualizados.</p>
+          </div>
+
+          <div class="bloco-destaque-metodologia">
+            <strong>Procedimento de Publicação em Nuvem (GitHub e Vercel):</strong>
+            <p style="margin-top: 6px; margin-bottom: 0;">1. Após executar o <code>atualizar_dados.bat</code>, envie as alterações para o repositório Git com os comandos padrão:<br>
+            <code>git add .</code><br>
+            <code>git commit -m "Atualização do balanço de produção ASCOM"</code><br>
+            <code>git push origin main</code><br>
+            2. A Vercel detecta automaticamente a atualização na branch <code>main</code> e publica a versão atualizada instantaneamente no link oficial do painel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de Gráfico Expandido -->
+  <div id="modal-expandir-grafico" class="modal-overlay">
+    <div class="modal-grafico-expandido-conteudo">
+      <div class="modal-cabecalho">
+        <div>
+          <h3 id="modal-grafico-titulo">Visualização Ampliada do Gráfico</h3>
+          <p id="modal-grafico-subtitulo" style="font-size: 13px; color: var(--cor-texto-mutado); margin-top: 3px;"></p>
+        </div>
+        <button type="button" id="btn-fechar-modal-grafico" class="btn-fechar-modal" title="Fechar visualização ampliada (Esc)">&times;</button>
+      </div>
+      <div class="modal-grafico-expandido-corpo">
+        <canvas id="canvas-grafico-expandido"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Upload de XLSX / Dropzone -->
+  <div id="modal-upload-xlsx" class="modal-overlay">
+    <div class="modal-conteudo">
+      <div class="modal-cabecalho">
+        <h3>Carregar Planilha XLSX</h3>
+        <button type="button" id="btn-fechar-modal-upload" class="btn-fechar-modal">&times;</button>
+      </div>
+
+      <div id="dropzone-area" class="dropzone-area">
+        <div class="dropzone-icone">📄</div>
+        <div class="dropzone-texto-principal">Arraste e solte o arquivo .xlsx aqui</div>
+        <div class="dropzone-texto-secundario">ou clique para selecionar do computador</div>
+        <input type="file" id="input-arquivo-xlsx" accept=".xlsx" style="display: none;">
+      </div>
+
+      <div style="margin-top: 18px; font-size: 12px; color: var(--cor-texto-mutado); line-height: 1.4;">
+        O sistema processará as abas do arquivo (Balanço Geral, Produção Geral e meses individuais) e atualizará todos os indicadores e gráficos automaticamente.
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Locais (100% Offline) -->
+  <script src="assets/js/xlsx.full.min.js"></script>
+  <script src="assets/js/chart.min.js"></script>
+  <script src="assets/js/dados_painel.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
